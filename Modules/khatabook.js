@@ -26,9 +26,12 @@ router.post("/add_khata", async (req, res) => {
     }
 });
 
-router.get("/get_khata", async (req, res) => {
+router.get("/get_khata/:id", async (req, res) => {
     try {
-        const khataList = await khataBook.find();
+        const { id } = req.params;
+
+        const khataList = await khataBook.findById(id);
+
         return sendResponse(
             res,
             STATUS_CODE.OK,
@@ -44,6 +47,7 @@ router.get("/get_khata", async (req, res) => {
         );
     }
 });
+
 
 router.delete("/delete_khata/:id", async (req, res) => {
     try {

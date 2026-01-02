@@ -95,7 +95,7 @@ router.get("/getprofile/:id", async (request, response) => {
     try {
         const userID = request.params.id;
 
-        const user = await userData.findById(git init);
+        const user = await userData.findById(userID);
         if (!user) {
             return sendResponse(response, STATUS_CODE.NOT_FOUND, STATUS_TEXT.FAILED, 'User not found');
 
